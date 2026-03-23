@@ -1,0 +1,300 @@
+.view-resume-page {
+    min-height: 100vh;
+    background-color: #f8fafc;
+    padding: 3rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #1e293b;
+}
+
+/* Page spacing for printing */
+@media print {
+    .view-resume-page {
+        padding: 0;
+        background: white;
+    }
+
+    .download-section {
+        display: none;
+    }
+
+    .resume-paper {
+        width: 210mm;
+        min-height: 297mm;
+
+        padding: 18mm 16mm;
+
+        margin: auto;
+        background: white;
+
+        box-sizing: border-box;
+
+        overflow: hidden;
+        font-family: "Times New Roman", Times, serif;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+}
+
+.download-section {
+    margin-bottom: 2rem;
+}
+
+.btn-download {
+    background-color: #0f172a;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 6px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-download:hover {
+    background-color: #1e293b;
+    transform: translateY(-1px);
+}
+
+.resume-paper {
+    width: 210mm;
+    height: 296mm;
+    min-height: 296mm;
+    max-height: 296mm;
+    overflow: hidden;
+
+    margin: 0 auto;
+    padding: 14mm;
+
+    background: white;
+    box-sizing: border-box;
+
+    font-family: "Times New Roman", Times, serif;
+    font-size: 11.5pt;
+    line-height: 1.3;
+
+    /* Removed transform as it can interfere with html2canvas/jsPDF height calculations */
+    /* transform: scale(0.95); */
+    /* transform-origin: top center; */
+
+    position: relative;
+    page-break-after: avoid;
+}
+
+.resume-paper p,
+.resume-paper h1,
+.resume-paper h2,
+.resume-paper h3,
+.resume-paper h4 {
+    margin: 0;
+}
+
+.resume-header {
+    text-align: center;
+    border-bottom: 2px solid #1e293b;
+    padding-bottom: 1.5rem;
+    margin-bottom: 0.5rem;
+    margin-bottom: 6px;
+}
+
+.resume-name {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    color: #0f172a;
+    letter-spacing: -0.02em;
+}
+
+.resume-title {
+    font-size: 1.25rem;
+    color: #475569;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.resume-contact-info {
+    font-size: 0.95rem;
+    color: #334155;
+    margin-bottom: 0.5rem;
+}
+
+.resume-links {
+    font-size: 0.9rem;
+}
+
+.resume-links a {
+    color: #000308;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.resume-links a:hover {
+    text-decoration: underline;
+}
+
+.resume-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    page-break-inside: avoid;
+    margin-bottom: 6px;
+}
+
+.section-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #0f172a;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 0.25rem;
+    margin-bottom: 0.25rem;
+    margin: 0 0 6px 0;
+    margin-bottom: 4px;
+}
+
+.section-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.summary-text {
+    line-height: 1.6;
+    color: #334155;
+    margin: 0;
+}
+
+.resume-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin-bottom: 4px;
+
+}
+
+.item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.item-title {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #0f172a;
+}
+
+.item-date {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #64748b;
+}
+
+.item-subtitle {
+    font-weight: 600;
+    color: #475569;
+    font-size: 0.95rem;
+    font-style: italic;
+}
+
+.item-description {
+    margin-top: 0.25rem;
+}
+
+.bullet-point {
+    position: relative;
+    padding-left: 1.25rem;
+    line-height: 1.5;
+    color: #334155;
+    margin-bottom: 0.15rem;
+    page-break-inside: avoid;
+    margin: 0;
+    line-height: 1.25;
+}
+
+.item-tech-line,
+.skill-line {
+    font-size: 0.95rem;
+    color: #334155;
+    line-height: 1.5;
+}
+
+.item-link {
+    font-size: 0.85rem;
+    color: #00050f;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.info-group {
+    font-size: 0.95rem;
+}
+
+.info-list {
+    margin: 0.25rem 0 0 1.25rem;
+    padding: 0;
+}
+
+.info-list li {
+    margin-bottom: 0.15rem;
+    color: #334155;
+}
+
+.item-gpa {
+    font-weight: 700;
+    color: #0f172a;
+}
+
+/* Loading & Error States */
+.loading-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+}
+
+.loader {
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #0f172a;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    animation: spin 1s linear infinite;
+    margin-bottom: 1rem;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.no-data-message {
+    text-align: center;
+    padding: 4rem;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 800px) {
+    .resume-paper {
+        width: 100%;
+        height: auto;
+        padding: 1.5rem;
+        min-height: auto;
+    }
+}
